@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bioestética Laser BGA – Carolay Gamboa | Bucaramanga</title>
+  <meta name="description" content="Especialistas en acné, manchas y rejuvenecimiento en Bucaramanga. Aparatología de última tecnología. Resultados visibles."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- ══════════════ NAV ══════════════ -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#">bioestética<span>laser</span> bga</a>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#servicios"    onclick="closeMenu()">Servicios</a></li>
+      <li><a href="#sobre-mi"     onclick="closeMenu()">Sobre mí</a></li>
+      <li><a href="#tratamientos" onclick="closeMenu()">Tratamientos</a></li>
+      <li><a href="#galeria"      onclick="closeMenu()">Galería</a></li>
+      <li><a href="#testimonios"  onclick="closeMenu()">Testimonios</a></li>
+      <li><a href="#contacto" class="nav-cta" onclick="closeMenu()">Reservar Cita</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="hero" id="inicio">
+    <div class="hero-overlay"></div>
+    <img
+      src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=1600&auto=format&fit=crop&q=80"
+      alt="Tratamiento facial de alta tecnología"
+      class="hero-bg-img"
+    />
+    <div class="hero-content">
+      <div class="hero-tag">Bucaramanga · Bioestética Profesional</div>
+      <h1>Tu piel merece lo<br/><em>mejor de la ciencia</em><br/>& la estética</h1>
+      <p class="hero-sub">
+        Especialistas en acné, manchas y rejuvenecimiento.<br/>
+        Resultados visibles con aparatología de última tecnología.
+      </p>
+      <div class="hero-badges">
+        <div class="badge">✨ Resultados Visibles</div>
+        <div class="badge">🔬 Alta Tecnología</div>
+        <div class="badge">⚙️ Protocolos Seguros</div>
+      </div>
+      <div class="hero-btns">
+        <a class="btn-primary" href="https://wa.me/573158473565?text=Hola,%20quiero%20reservar%20una%20cita" target="_blank">
+          💬 Reservar Cita
+        </a>
+        <a class="btn-secondary" href="#servicios">Ver Servicios</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SERVICIOS ══════════════ -->
+  <section id="servicios">
+    <div class="section-header center">
+      <span class="section-tag">Lo que ofrecemos</span>
+      <h2 class="section-title">Nuestros <em>Servicios</em></h2>
+      <div class="divider center"></div>
+      <p class="section-desc">Tratamientos diseñados para resaltar tu belleza natural con tecnología de vanguardia y protocolos seguros.</p>
+    </div>
+
+    <div class="services-grid reveal-group">
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="storage/laserFacial.jpg" alt="Láser facial"/>
+          <div class="service-img-overlay">
+            <span>Ver más →</span>
+          </div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">💎</div>
+          <h3 class="service-title">Láser Facial & Corporal</h3>
+          <p class="service-desc">Tecnología láser de última generación para el cuidado integral de tu piel en rostro y cuerpo, con resultados precisos.</p>
+          <div class="service-tags">
+            <span class="stag">Acné</span>
+            <span class="stag">Manchas</span>
+            <span class="stag">Cicatrices</span>
+            <span class="stag">Poros</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&auto=format&fit=crop&q=80" alt="Rejuvenecimiento facial"/>
+          <div class="service-img-overlay"><span>Ver más →</span></div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">🌿</div>
+          <h3 class="service-title">Rejuvenecimiento Facial</h3>
+          <p class="service-desc">Protocolos especializados para devolver la juventud y luminosidad a tu piel con resultados naturales y duraderos.</p>
+          <div class="service-tags">
+            <span class="stag">Líneas de expresión</span>
+            <span class="stag">Flacidez</span>
+            <span class="stag">Luminosidad</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-img-wrap">
+          <img src="storage/depilacion3.jpg" alt="Depilación láser"/>
+          <div class="service-img-overlay"><span>Ver más →</span></div>
+        </div>
+        <div class="service-body">
+          <div class="service-icon">✨</div>
+          <h3 class="service-title">Depilación Láser</h3>
+          <p class="service-desc">Eliminación permanente del vello con tecnología láser de alta potencia, segura para todo tipo de piel.</p>
+          <div class="service-tags">
+            <span class="stag">Rostro</span>
+            <span class="stag">Axilas</span>
+            <span class="stag">Piernas</span>
+            <span class="stag">Bikini</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ SOBRE MÍ ══════════════ -->
+  <section id="sobre-mi" class="about-section">
+    <div class="about-img-col reveal">
+      <div class="about-img-frame">
+        <img
+          src="storage/marranita.jpg"
+          alt="Carolay Gamboa Ocampo – Especialista en Bioestética Láser"
+        />
+      </div>
+      <div class="about-exp-badge">
+        <span class="aeb-icon">🌸</span>
+        <span class="aeb-text">Especialista<br/>certificada</span>
+      </div>
+    </div>
+    <div class="about-text-col reveal">
+      <span class="section-tag">Sobre mí</span>
+      <h2 class="section-title">Carolay<br/><em>Gamboa Ocampo</em></h2>
+      <div class="divider"></div>
+      <p>La dermatologa <strong>Carolay Dayana Gamboa Ocampo</strong> es una dermatologa y es especialista en rejuvenecimiento, manchas, acne, laser y cicatricres todo gracias a su gran conocimiento y con una experiencia de mas de <strong>10 años</strong> y en la actualidad es: Fundadora y CEO de BiosteticaLaser.</p>
+      <p>En <strong>Bioestética Laser BGA</strong>, cada procedimiento se diseña según las necesidades individuales, garantizando resultados reales y duraderos en Bucaramanga.</p>
+      <ul class="about-list">
+        <li>Especialista certificada en tratamientos láser facial y corporal</li>
+        <li>Aparatología médica de última generación</li>
+        <li>Atención personalizada y protocolos seguros</li>
+        <li>Especialista en acné, manchas y rejuvenecimiento</li>
+      </ul>
+      <a class="btn-primary" href="https://wa.me/573158473565?text=Hola,%20quiero%20una%20valoraci%C3%B3n%20de%20mi%20piel" target="_blank">
+        💬 Agenda tu valoración
+      </a>
+    </div>
+  </section>
+
+  <!-- ══════════════ TRATAMIENTOS ══════════════ -->
+  <section id="tratamientos" class="treat-section">
+    <div class="section-header center">
+      <span class="section-tag">Especialidades</span>
+      <h2 class="section-title">Tratamientos <em>Destacados</em></h2>
+      <div class="divider center"></div>
+      <p class="section-desc">Soluciones efectivas para las necesidades más frecuentes de la piel.</p>
+    </div>
+    <div class="treat-grid reveal-group">
+      <div class="treat-card reveal">
+        <img src="https://images.unsplash.com/photo-1619451334792-150fd785ee74?w=500&auto=format&fit=crop&q=80" alt="Acné"/>
+        <div class="treat-body">
+          <div class="treat-icon">🔴</div>
+          <h3>Tratamiento Acné</h3>
+          <p>Reducción efectiva del acné activo y sus secuelas con tecnología láser y protocolos especializados.</p>
+        </div>
+      </div>
+      <div class="treat-card reveal">
+        <img src="storage/despigmentacion.jpg" alt="Manchas"/>
+        <div class="treat-body">
+          <div class="treat-icon">🌟</div>
+          <h3>Manchas & Melasma</h3>
+          <p>Despigmentación progresiva y segura para todo tipo de manchas, incluido el melasma.</p>
+        </div>
+      </div>
+      <div class="treat-card reveal">
+        <img src="storage/rejuvenecimiento.jpg" alt="Rejuvenecimiento"/>
+        <div class="treat-body">
+          <div class="treat-icon">⚡</div>
+          <h3>Rejuvenecimiento</h3>
+          <p>Estimulación del colágeno y elastina para una piel más firme, lisa y radiante.</p>
+        </div>
+      </div>
+      <div class="treat-card reveal">
+        <img src="storage/DepilacionDefinitiva.jpg" alt="Depilación"/>
+        <div class="treat-body">
+          <div class="treat-icon">🌸</div>
+          <h3>Depilación Definitiva</h3>
+          <p>Elimina el vello de forma permanente con el mínimo de sesiones y máxima comodidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ GALERÍA ══════════════ -->
+  <section id="galeria" class="galeria-section">
+    <div class="section-header center">
+      <span class="section-tag">Nuestro espacio</span>
+      <h2 class="section-title">Conoce <em>nuestro centro</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="galeria-grid">
+      <div class="galeria-item tall">
+        <img src="storage/maquinaDepilacion.jpg" alt="Centro bioestética"/>
+      </div>
+      <div class="galeria-item">
+        <img src="storage/maquina_laser.jpg" alt="Tratamiento laser"/>
+      </div>
+      <div class="galeria-item">
+        <img src="storage/caralaser.jpg" alt="Equipo médico"/>
+      </div>
+      <div class="galeria-item wide">
+        <img src="storage/nombreLogo.png" alt="Resultado tratamiento facial"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ TESTIMONIOS ══════════════ -->
+  <section id="testimonios">
+    <div class="section-header center">
+      <span class="section-tag">Pacientes felices</span>
+      <h2 class="section-title">Lo que dicen<br/><em>nuestras pacientes</em></h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="test-grid reveal-group">
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Excelente atención y resultados increíbles. Mis manchas han mejorado notablemente tras pocos tratamientos. ¡Totalmente recomendada!"</p>
+        <div class="test-author">
+          <div class="test-avatar">LM</div>
+          <span>Laura M. · Bucaramanga</span>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Llevaba años luchando con el acné y aquí encontré la solución. Profesionalismo y calidez en cada cita. ¡Los resultados hablan solos!"</p>
+        <div class="test-author">
+          <div class="test-avatar">VR</div>
+          <span>Valentina R. · Bucaramanga</span>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"La depilación láser fue la mejor decisión. Proceso sin dolor y resultados definitivos. Carolay es muy profesional y super atenta con cada paciente."</p>
+        <div class="test-author">
+          <div class="test-avatar">DP</div>
+          <span>Daniela P. · Bucaramanga</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FAQ ══════════════ -->
+  <section id="faq" class="faq-section">
+    <div class="faq-inner">
+      <div class="section-header center">
+        <span class="section-tag">Preguntas frecuentes</span>
+        <h2 class="section-title">Resolvemos tus <em>dudas</em></h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q">¿Cuántas sesiones necesito para ver resultados? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Depende del tratamiento y el tipo de piel. Acné y manchas muestran mejoras desde la primera sesión, aunque se recomiendan entre 4 y 8 sesiones para resultados óptimos y duraderos.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Los tratamientos láser son seguros para todo tipo de piel? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Sí. Contamos con equipos de última generación adaptables a todos los fototipos de piel. Realizamos una valoración previa para diseñar el protocolo más seguro y efectivo para cada paciente.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿La depilación láser es permanente? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Sí, la depilación láser es la forma clínicamente más efectiva de eliminar el vello de manera permanente. Se requieren varias sesiones para tratar todos los ciclos de crecimiento del vello.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Cómo agendo mi cita? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Puedes agendar enviándonos un mensaje de WhatsApp al +57 315 847 3565. Te responderemos a la brevedad para confirmar tu cita y orientarte sobre el tratamiento ideal para ti.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Qué debo hacer antes de una sesión de láser? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Recomendamos evitar exposición solar 2 semanas antes, llegar con la zona limpia sin cremas ni maquillaje, y suspender retinoides o ácidos al menos 5 días antes. Te daremos instrucciones específicas según tu tratamiento.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ CONTACTO ══════════════ -->
+  <section id="contacto" class="contact-section">
+    <div class="contact-inner">
+      <span class="section-tag light">Contáctanos</span>
+      <h2 class="section-title light">¿Lista para transformar<br/><em>tu piel?</em></h2>
+      <p class="contact-sub">Agenda tu valoración hoy y descubre el tratamiento ideal para ti. Estamos en Bucaramanga, listas para atenderte.</p>
+      <div class="contact-btns">
+        <a class="btn-wa" href="https://wa.me/573158473565?text=Hola,%20quiero%20agendar%20una%20cita" target="_blank">💬 WhatsApp</a>
+        <a class="btn-ghost" href="tel:+573158473565">📞 +57 315 847 3565</a>
+      </div>
+      <div class="contact-cards">
+        <div class="cc map-card">
+          <div class="cc-icon">📍</div>
+          <div class="cc-label">Ubicación</div>
+          <div class="cc-val">Cl. 42 #27A-08, Sotomayor, Bucaramanga</div>
+        </div>
+        <div class="map-embed-wrap">
+          <iframe
+            src="https://maps.google.com/maps?q=Calle+42+%2327A-08,+Sotomayor,+Bucaramanga,+Santander,+Colombia&output=embed"
+            width="100%" height="300" style="border:0; border-radius:14px;"
+            allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    <p>© 2025 <strong>Bioestética Laser BGA</strong> · Carolay Gamboa Ocampo · Bucaramanga, Colombia</p>
+    <p style="margin-top:6px;opacity:.5;">Todos los derechos reservados</p>
+  </footer>
+
+  <!-- FLOATING WA -->
+  <a class="wa-float" href="https://wa.me/573158473565?text=Hola,%20quiero%20agendar%20una%20cita" target="_blank" aria-label="WhatsApp">💬</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
