@@ -1,0 +1,36 @@
+---
+import BotonWa from './BotonWa.astro';
+import Foto from './Foto.astro';
+import { NEGOCIO } from '../data/negocio';
+---
+
+<section class="portada" id="inicio">
+  <Foto class="foto" nombre="carolay-equipo-luz" alt="Carolay Gamboa, sonriente, junto al equipo de luz LED del consultorio" sizes="(max-width: 900px) 100vw, 54vw" principal />
+  <div class="texto">
+    <h1>Tu piel, en su mejor luz</h1>
+    <p>Tecnología de luz y ultrasonido para manchas, acné y firmeza, con cambios que se ven naturales. Te atiende Carolay Gamboa, cosmiatra, en {NEGOCIO.barrio}, {NEGOCIO.ciudad}.</p>
+    <div class="acciones">
+      <BotonWa>Agendar por WhatsApp</BotonWa>
+      <a class="btn claro" href="#piel">Descubrir qué necesita mi piel</a>
+    </div>
+    <p class="nota">Valoración: {NEGOCIO.valoracion}, que se abonan si inicias un tratamiento.</p>
+  </div>
+</section>
+
+<style is:global>
+  .portada{position:relative;min-height:min(780px,calc(100svh - 76px));display:flex;align-items:center;padding-block:48px 150px;overflow:clip;isolation:isolate;
+    background:radial-gradient(46vw 46vw at var(--mx,24%) var(--my,34%),#fff,transparent 72%),linear-gradient(110deg,var(--beige2),var(--rosa) 46%,#f6e6e3)}
+  .portada .foto{position:absolute;z-index:-1;right:0;top:0;width:54%;height:100%;object-fit:cover;object-position:60% 12%;-webkit-mask:linear-gradient(90deg,transparent,#000 34%);mask:linear-gradient(90deg,transparent,#000 34%)}
+  .texto{width:min(560px,100%);display:grid;gap:20px;justify-items:start}
+  h1{font-size:clamp(54px,7.4vw,98px);line-height:.95}
+  .texto>p:not(.nota){font-size:19px;max-width:30em}
+  .texto .nota{color:var(--tinta)}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  @media (max-width: 900px) {
+    .portada{display:block;padding-block:0 130px;min-height:0;background:linear-gradient(180deg,#f6ecee,var(--rosa-claro) 42%,var(--rosa) 78%,var(--beige))}
+    .portada .foto{position:relative;width:calc(100% + 40px);max-width:none;margin-inline:-20px;height:min(47svh,430px);object-position:50% 14%;-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}
+    .texto{margin-top:-46px;gap:16px}
+    .texto>p:not(.nota){font-size:17px}
+    .acciones{width:100%}.acciones .btn{width:100%}
+  }
+</style>

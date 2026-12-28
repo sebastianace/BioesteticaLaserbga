@@ -1,0 +1,25 @@
+---
+// Barra de WhatsApp fija, solo en celular
+import BotonWa from './BotonWa.astro';
+import { NEGOCIO } from '../data/negocio';
+---
+
+<div class="flotante" id="flotante" hidden>
+  <span id="flotante-t">Valoración {NEGOCIO.valoracion}</span>
+  <BotonWa>WhatsApp</BotonWa>
+</div>
+
+<style is:global>
+  .flotante{position:fixed;z-index:15;right:24px;bottom:20px;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 32px);padding:8px 8px 8px 22px;border-radius:99px;background:#fff;box-shadow:0 10px 34px #42282b40;transition:transform .3s,visibility .3s}
+  .flotante[hidden]{display:flex;visibility:hidden;transform:translateY(140%)}
+  .flotante span{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .flotante .btn{min-height:46px;padding:8px 20px;flex:none}
+  @media (max-width: 900px) {
+    .flotante{left:12px;right:12px;bottom:12px;justify-content:space-between}
+    .flotante[hidden]{transform:translateY(140%)}
+  }
+  /* En escritorio la barra de arriba ya tiene su botón */
+  @media (min-width: 901px) {
+    .flotante,.flotante[hidden]{display:none}
+  }
+</style>

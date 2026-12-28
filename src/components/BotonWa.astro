@@ -1,0 +1,7 @@
+---
+// Botón de WhatsApp. El enlace se actualiza solo con lo que la persona va eligiendo en la página.
+import { enlaceWa } from '../data/negocio';
+const href = enlaceWa('Hola, Carolay. Vengo de la página.\nQuiero agendar una valoración.');
+---
+
+<a class="btn wa" data-wa href={href} target="_blank" rel="noopener"><slot /></a>

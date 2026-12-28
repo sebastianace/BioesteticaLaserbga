@@ -1,0 +1,17 @@
+---
+import { PREGUNTAS } from '../data/contenido';
+---
+
+<section class="preguntas" id="preguntas">
+  <h2>Antes de venir</h2>
+  <div>
+    {PREGUNTAS.map((x) => <details><summary>{x.p}</summary><p>{x.r}</p></details>)}
+  </div>
+</section>
+
+<style is:global>
+  .preguntas{display:grid;grid-template-columns:1fr 1.6fr;gap:24px 64px;padding-block:88px 104px;background:var(--rosa-claro)}
+  @media (max-width: 900px) {
+    .preguntas{grid-template-columns:minmax(0,1fr);padding-block:56px}
+  }
+</style>

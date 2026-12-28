@@ -1,0 +1,38 @@
+---
+import Foto from './Foto.astro';
+import { NEGOCIO } from '../data/negocio';
+
+// El orden importa: define el lugar de cada foto en el mosaico
+const fotos = [
+  { nombre: 'facial-crema', alt: 'Aplicación de crema durante un facial' },
+  { nombre: 'led-pantalla', alt: 'Sesión con el equipo Recover LED encendido' },
+  { nombre: 'flores', alt: 'Mano entre flores rosadas sobre el agua' },
+  { nombre: 'nanopore', alt: 'Lápiz Nanopore en la mano de Carolay, con guantes' },
+  { nombre: 'carolay-sonrisa', alt: 'Carolay sentada, sonriendo, con uniforme vino y gorro rosado' },
+];
+---
+
+<section class="insta" id="instagram">
+  <div class="cab">
+    <h2>Un día en el centro</h2>
+    <a class="btn claro" href={NEGOCIO.instagram} target="_blank" rel="noopener">Seguir en Instagram</a>
+  </div>
+  <div class="mosaico">
+    {fotos.map((f) => <Foto {...f} sizes="(max-width: 900px) 100vw, 540px" />)}
+  </div>
+</section>
+
+<style is:global>
+  .insta{padding-block:88px;background:var(--beige)}
+  .insta .cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;max-width:none}
+  .mosaico{display:grid;grid-template-columns:1.25fr 1fr 1.25fr 1fr;grid-template-rows:260px 260px;gap:14px;margin-top:32px}
+  .mosaico img{width:100%;height:100%;object-fit:cover;border-radius:var(--r)}
+  .mosaico img:nth-child(5){object-position:50% 10%}
+  .mosaico img:nth-child(1),.mosaico img:nth-child(2),.mosaico img:nth-child(5){grid-row:span 2}
+  .mosaico img:nth-child(3){grid-area:1/3}.mosaico img:nth-child(4){grid-area:2/3;object-position:50% 70%}
+  @media (max-width: 900px) {
+    .insta{padding-block:56px}
+    .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:118px;gap:10px}
+    .mosaico img:nth-child(n){grid-area:auto}.mosaico img:nth-child(1),.mosaico img:nth-child(2){grid-row:span 2}.mosaico img:nth-child(5){grid-area:auto/span 2;grid-row:span 2;object-position:50% 12%}
+  }
+</style>

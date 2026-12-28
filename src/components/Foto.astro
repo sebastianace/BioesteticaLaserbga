@@ -1,0 +1,33 @@
+---
+// Todas las fotos pasan por aquí: Astro genera varios tamaños y el celular descarga solo el que necesita.
+import { Image } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'alt' | 'width' | 'height'> {
+  /** Nombre del archivo en src/assets/img, sin extensión */
+  nombre: string;
+  /** Qué se ve en la foto. Vacío solo si el texto de al lado ya lo dice. */
+  alt: string;
+  /** Ancho con el que se muestra en pantalla */
+  sizes: string;
+  /** Solo para la foto principal: se carga primero */
+  principal?: boolean;
+}
+const { nombre, alt, sizes, principal = false, ...resto } = Astro.props;
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.webp', { eager: true });
+const src = fotos[`../assets/img/${nombre}.webp`]?.default;
+if (!src) throw new Error(`No existe la foto src/assets/img/${nombre}.webp`);
+const widths = [...[320, 480, 640, 800, 1080].filter((w) => w < src.width), src.width];
+---
+
+<Image
+  src={src}
+  alt={alt}
+  widths={widths}
+  sizes={sizes}
+  quality={82}
+  loading={principal ? 'eager' : 'lazy'}
+  fetchpriority={principal ? 'high' : undefined}
+  {...resto}
+/>

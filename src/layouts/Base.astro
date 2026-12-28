@@ -1,0 +1,58 @@
+---
+import '../styles/global.css';
+import belleza from '../assets/fuentes/belleza.woff2?url';
+import { NEGOCIO } from '../data/negocio';
+
+const titulo = 'Bioestética Láser, centro de estética en Bucaramanga';
+const descripcion = 'Tecnología de luz y ultrasonido para manchas, acné, firmeza y depilación en Sotomayor, Bucaramanga. Valoración de $80.000 que se abona a tu tratamiento.';
+const url = new URL('/', Astro.site).href;
+const imagen = new URL('/compartir.jpg', Astro.site).href;
+
+// Ficha para Google: qué es el centro, dónde queda y a qué hora abre
+const ficha = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: NEGOCIO.nombre,
+  url,
+  image: imagen,
+  telephone: `+${NEGOCIO.telefono}`,
+  address: { '@type': 'PostalAddress', streetAddress: `${NEGOCIO.direccion}, ${NEGOCIO.barrio}`, addressLocality: NEGOCIO.ciudad, addressRegion: 'Santander', addressCountry: 'CO' },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:30', closes: '18:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '15:00' },
+  ],
+  sameAs: [NEGOCIO.instagram],
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={belleza} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#fffdfb" />
+    <!-- Así se ve el enlace cuando alguien lo comparte por WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ficha)} />
+  </head>
+  <body>
+    <a class="salto" href="#contenido">Ir al contenido</a>
+    <slot />
+    <script>
+      import '../scripts/pagina.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+import BotonWa from './BotonWa.astro';
+import Foto from './Foto.astro';
+---
+
+<section class="carolay" id="carolay">
+  <Foto nombre="carolay-retrato" alt="Carolay Gamboa con uniforme verde y gorro ciruela, con los brazos cruzados" sizes="430px" />
+  <div>
+    <h2>Conoce a Carolay Gamboa</h2>
+    <p class="intro">Cosmiatra con formación especializada en estética, fundadora de Bioestética Láser y con más de 10 años de experiencia.</p>
+    <details open><summary>¿En qué se especializa?</summary><p>En manchas, acné, cicatrices, rejuvenecimiento facial y depilación. Se apoya en Recover LED, Lift-IN Plus, IPL y Nanopore.</p></details>
+    <details><summary>¿Cómo trabaja?</summary><p>Primero mira tu piel. Después te explica qué opciones tienes, cuántas sesiones se calculan y qué cuidados necesitas en casa. Los resultados varían según cada piel.</p></details>
+    <details><summary>¿Qué resultado busca?</summary><p>Que la gente note que te ves bien, no que te hiciste algo. Prefiere cambios graduales, sesión a sesión.</p></details>
+    <BotonWa>Escribirle a Carolay</BotonWa>
+  </div>
+</section>
+
+<style is:global>
+  .carolay{display:grid;grid-template-columns:.85fr 1fr;gap:24px 72px;align-items:end;padding-top:88px}
+  .carolay>img{width:min(100%,430px);height:660px;object-fit:cover;object-position:50% 0;margin-inline:auto;border-radius:220px 220px 0 0;background:linear-gradient(180deg,var(--beige2),var(--rosa));padding:44px 20px 0}
+  .carolay>div{align-self:center;display:grid;gap:14px;justify-items:start;padding-block:32px 72px}
+  .carolay .intro{font-size:20px;color:var(--suave)}
+  .carolay details{width:100%}
+  .carolay .btn{margin-top:14px}
+  @media (max-width: 900px) {
+    .carolay{grid-template-columns:minmax(0,1fr);padding-top:52px}
+    .carolay>img{height:410px;width:min(100%,290px)}
+    .carolay>div{padding-block:4px 52px}
+  }
+</style>

@@ -1,0 +1,94 @@
+---
+import Foto from './Foto.astro';
+import { LUCES, LUZ_INICIAL, ZONAS } from '../data/contenido';
+
+const luces = Object.entries(LUCES);
+const anchoEquipo = '(max-width: 900px) 90vw, 460px';
+---
+
+<section class="tecnologia" id="tecnologia">
+  <div class="cab">
+    <h2>Un equipo, cuatro luces</h2>
+    <p>El Recover LED trabaja con distintas longitudes de onda. Toca cada una y mira la sesión.</p>
+  </div>
+  <div class="cabina">
+    <div class="pantallas">
+      {luces.map(([id, l]) => (
+        <Foto nombre={l.img} alt={l.alt} data-foto={id} class:list={[{ on: id === LUZ_INICIAL }]} sizes="(max-width: 900px) 100vw, 640px" style={`object-position:${l.pos}`} />
+      ))}
+    </div>
+    <div class="mando">
+      <div class="espectro" role="group" aria-label="Longitud de onda">
+        {luces.map(([id, l]) => (
+          <button type="button" data-luz={id} aria-pressed={id === LUZ_INICIAL ? 'true' : 'false'}><span class={`foco f-${id}`} aria-hidden="true"></span>{l.nombre}<br />{l.nm} nm</button>
+        ))}
+      </div>
+      <div id="luz-texto" aria-live="polite">
+        {luces.map(([id, l]) => (
+          <div data-luz-texto={id} hidden={id !== LUZ_INICIAL}><h3>Luz {l.nombre.toLowerCase()}</h3><p>{l.texto}</p></div>
+        ))}
+      </div>
+      <button class="btn" type="button" data-anotar="limpieza">Quiero una limpieza facial con LED</button>
+    </div>
+  </div>
+  <div class="equipos">
+    <article>
+      <Foto nombre="carolay-liftin" alt="Carolay con bata rosada junto al equipo Lift-IN Plus" sizes={anchoEquipo} />
+      <h3>Lift-IN Plus</h3>
+      <p>Ultrasonido focalizado que trabaja en profundidad para acompañar la firmeza del rostro y definir el contorno. No es invasivo.</p>
+      <button class="btn claro" type="button" data-anotar="firmeza">Preguntar por firmeza</button>
+    </article>
+    <article>
+      <Foto nombre="carolay-laser" alt="Carolay con gafas de protección, sosteniendo el cabezal del equipo" sizes={anchoEquipo} />
+      <h3>Depilación con IPL</h3>
+      <p>La luz pulsada intensa trabaja sobre la raíz para lograr una reducción duradera. Se hace por sesiones, porque el vello no crece todo al mismo tiempo.</p>
+      <p class="zonas-t" id="zonas-t">Marca tus zonas</p>
+      <div class="fichas" role="group" aria-labelledby="zonas-t">
+        {ZONAS.map((z) => <button type="button" data-zona={z} aria-pressed="false">{z}</button>)}
+      </div>
+      <a class="btn" href="#cita" id="zonas-ir">Pasar mis zonas a la cita</a>
+    </article>
+    <article>
+      <Foto nombre="carolay-nanopore" alt="Carolay muestra el lápiz Nanopore con guantes" sizes={anchoEquipo} />
+      <h3>Nanopore</h3>
+      <p>Lápiz de micropunción que ayuda a que los activos penetren mejor. Se usa en cicatrices, poros y pigmentaciones.</p>
+      <button class="btn claro" type="button" data-anotar="acne">Preguntar por mis cicatrices</button>
+    </article>
+  </div>
+</section>
+
+<style is:global>
+  .tecnologia{padding-block:96px;background:var(--rosa)}
+  .tecnologia .cab p{color:var(--tinta)}
+  .cabina{display:grid;grid-template-columns:1.15fr 1fr;gap:32px 64px;align-items:center;margin-top:36px}
+  .pantallas{position:relative;height:600px;border-radius:var(--r);overflow:hidden;background:#42282b}
+  .pantallas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .7s,transform 1.4s}
+  .pantallas img.on{opacity:1;transform:none}
+  .mando{display:grid;gap:22px;justify-items:start}
+  .espectro{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+  .espectro button{display:grid;gap:8px;justify-items:center;align-content:center;min-height:128px;padding:12px 4px;border:0;border-radius:20px;background:#ffffff73;color:var(--tinta);font:600 15px/1.2 Figtree,sans-serif;cursor:pointer;transition:background .3s,box-shadow .3s}
+  .espectro button:hover{background:#ffffffb3}
+  .espectro button[aria-pressed=true]{background:#fff;box-shadow:0 10px 26px #6d3a3f40}
+  .foco{width:50px;height:50px;border-radius:50%;transition:transform .3s,box-shadow .3s}
+  [aria-pressed=true]>.foco{transform:scale(1.12);box-shadow:0 0 22px var(--f)}
+  .f-azul{--f:#5a7bff;background:radial-gradient(circle at 40% 35%,#dbe3ff,#3d63ff 68%)}
+  .f-ambar{--f:#ffb545;background:radial-gradient(circle at 40% 35%,#fff0d2,#ff9f1c 68%)}
+  .f-roja{--f:#ff6048;background:radial-gradient(circle at 40% 35%,#ffdcd4,#f03a22 68%)}
+  .f-infra{--f:#7a2f3a;background:radial-gradient(circle at 40% 35%,#c98d92,#54202a 68%)}
+  #luz-texto h3{font-size:clamp(32px,3.6vw,46px);margin-bottom:10px}
+  #luz-texto{min-height:9.4em;font-size:19px;max-width:30em}
+  .equipos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:72px}
+  .equipos article{display:flex;flex-direction:column;align-items:flex-start;gap:14px;justify-items:start;align-content:start;background:var(--papel);border-radius:var(--r);padding:0 26px 32px;overflow:hidden}
+  .equipos img{width:calc(100% + 52px);max-width:none;margin:0 -26px 12px;height:360px;object-fit:cover;object-position:50% 0}
+  .equipos article:nth-child(2) img{object-position:66% 50%}.equipos article:nth-child(3) img{object-position:50% 22%}
+  .equipos h3{font-size:34px}
+  .equipos p{max-width:32em}
+  @media (max-width: 900px) {
+    .cabina{grid-template-columns:minmax(0,1fr)}
+    .tecnologia{padding-block:56px}
+    .pantallas{height:380px}
+    .espectro button{min-height:108px;font-size:14px}.foco{width:40px;height:40px}
+    #luz-texto{font-size:17px;min-height:8.6em}.mando{gap:14px}
+    .equipos{display:flex;gap:14px;margin:48px -20px 0;padding-inline:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.equipos article{flex:0 0 84%;scroll-snap-align:center}.equipos article{padding:0 22px 28px}.equipos img{width:calc(100% + 44px);margin:0 -22px 10px;height:270px}
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+import { PUNTO_INICIAL, PUNTOS, TEMAS } from '../data/contenido';
+---
+
+<section class="piel" id="piel">
+  <div class="cab">
+    <h2>Toca lo que quieres mejorar</h2>
+    <p>Elige un punto del rostro. Te contamos por dónde se empieza y lo dejamos anotado para tu cita.</p>
+  </div>
+  <div class="mapa">
+    <div class="rostro">
+      <svg viewBox="0 0 400 500" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-pelo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3b47"/><stop offset="1" stop-color="#3d1a30"/></linearGradient>
+          <linearGradient id="g-piel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbd8bd"/><stop offset="1" stop-color="#e9ae8c"/></linearGradient>
+          <radialGradient id="g-rubor"><stop offset="0" stop-color="#ee7f6e" stop-opacity=".5"/><stop offset="1" stop-color="#ee7f6e" stop-opacity="0"/></radialGradient>
+          <clipPath id="c-cara"><path d="M106 190c-4 66 8 124 38 160 18 22 38 36 56 36s38-14 56-36c30-36 42-94 38-160-4-66-40-104-94-104s-90 38-94 104z"/></clipPath>
+        </defs>
+        <path fill="url(#g-pelo)" d="M200 34C116 30 72 92 74 176c1 70-22 104-26 168-3 50 18 92 60 112h184c42-20 63-62 60-112-4-64-27-98-26-168C328 92 284 30 200 34z"/>
+        <path fill="url(#g-piel)" d="M160 340h80v62c0 26 26 38 62 48 38 10 62 24 74 50H24c12-26 36-40 74-50 36-10 62-22 62-48z"/>
+        <path fill="#c98566" opacity=".55" d="M160 352c20 32 60 32 80 0v26c-20 28-52 34-80 14z"/>
+        <path fill="#fff" d="M0 500c14-28 44-38 84-46 30 40 74 50 116 50s86-10 116-50c40 8 70 18 84 46z"/>
+        <g clip-path="url(#c-cara)">
+          <rect x="90" y="70" width="220" height="330" fill="url(#g-piel)"/>
+          <path fill="#d9936f" opacity=".35" d="M262 90c30 60 34 200-40 300h90V80z"/>
+          <circle cx="142" cy="286" r="46" fill="url(#g-rubor)"/><circle cx="258" cy="286" r="46" fill="url(#g-rubor)"/>
+        </g>
+        <path fill="url(#g-pelo)" d="M204 62c-60-6-112 40-110 132 2 20 6 36 12 48 2-50 24-94 98-150 66 40 88 92 90 150 6-12 10-28 12-48 2-92-42-128-102-132z"/>
+        <path fill="none" stroke="#a45f66" stroke-width="3" stroke-linecap="round" opacity=".7" d="M196 72c-46 18-78 54-86 104M216 74c40 18 68 50 76 98M66 330c-4 40 6 74 30 98M334 330c4 40-6 74-30 98"/>
+        <path fill="#5b2a35" d="M124 220c12-14 34-17 52-8-18-3-36 0-50 12zM276 220c-12-14-34-17-52-8 18-3 36 0 50 12z"/>
+        <g fill="none" stroke="#4a1f2f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+          <path d="M126 248c13 13 34 13 47 0M227 248c13 13 34 13 47 0"/>
+          <path stroke-width="2.2" d="M131 254l-6 7M140 259l-4 8M151 260l0 9M162 257l5 7M269 254l6 7M260 259l4 8M249 260l0 9M238 257l-5 7"/>
+          <path stroke="#b5714f" stroke-width="2.6" d="M205 232c3 22 8 38 12 50 2 7-3 11-9 9M185 288c4 5 10 7 15 7s9-1 12-4"/>
+        </g>
+        <path fill="#c9565f" d="M170 325c9-8 20-14 25-12 3 1 7 1 10 0 5-2 16 4 25 12-10 3-20 2-30 3-10-1-20 0-30-3z"/>
+        <path fill="#dd7a78" d="M170 325c10 3 20 2 30 3 10-1 20 0 30-3-8 14-18 20-30 20s-22-6-30-20z"/>
+      </svg>
+      {PUNTOS.map((p) => (
+        <button type="button" data-punto={p.id} aria-label={p.titulo} aria-pressed={p.id === PUNTO_INICIAL ? 'true' : 'false'} style={`left:${p.x}%;top:${p.y}%`}></button>
+      ))}
+    </div>
+    <div aria-live="polite">
+      {PUNTOS.map((p) => (
+        <div class="ficha" data-ficha={p.id} hidden={p.id !== PUNTO_INICIAL}>
+          <h3>{p.titulo}</h3>
+          <p>{p.texto}</p>
+          <p class="primero">{p.primero}</p>
+          <button class="btn" type="button" data-anotar={p.tema}>Anotar {TEMAS[p.tema].nombre.toLowerCase()} para mi cita</button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .piel{padding-block:112px 96px}
+  .mapa{display:grid;grid-template-columns:1fr 1fr;gap:24px 72px;align-items:center;margin-top:20px}
+  .rostro{position:relative;width:min(100%,480px);margin-inline:auto;border-radius:50% 50% var(--r) var(--r);background:linear-gradient(160deg,var(--rosa-claro),#e6d3bd);overflow:hidden}
+  .rostro svg{display:block;width:100%}
+  .rostro button{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}
+  .rostro button::before{content:"";width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid var(--boton);transition:width .2s,height .2s,background .2s}
+  .rostro button[aria-pressed=true]::before{width:34px;height:34px;background:var(--boton);border-color:#fff;box-shadow:0 0 0 2px var(--boton)}
+  .rostro button:not([aria-pressed=true])::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;border:2px solid var(--boton);animation:onda 2.6s ease-out infinite}
+  @keyframes onda{from{transform:scale(.9);opacity:.8}to{transform:scale(2);opacity:0}}
+  .ficha{display:grid;gap:14px;justify-items:start;min-height:300px;align-content:center}
+  .ficha h3{font-size:clamp(32px,3.6vw,46px)}
+  .ficha p{font-size:19px;max-width:30em}
+  .ficha .primero{border-top:1px solid #42282b40;padding-top:14px}
+  .ficha[hidden]{display:none}
+  @media (max-width: 900px) {
+    .piel{padding-block:36px 56px}
+    .mapa{grid-template-columns:minmax(0,1fr)}
+    .rostro{width:min(100%,290px)}
+    .ficha{min-height:300px;gap:12px;align-content:start}
+  }
+</style>

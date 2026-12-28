@@ -1,0 +1,36 @@
+---
+import { NEGOCIO } from '../data/negocio';
+---
+
+<section class="valoracion" id="valoracion">
+  <div>
+    <h2>Tu valoración no se pierde</h2>
+    <p>Cuesta {NEGOCIO.valoracion}. Mueve el botón y mira qué pasa con ese valor.</p>
+    <label class="palanca"><input type="checkbox" id="inicia" checked autocomplete="off" /><span aria-hidden="true"></span>Inicio un tratamiento</label>
+  </div>
+  <div class="tiquete" aria-live="polite">
+    <p class="monto">{NEGOCIO.valoracion}</p>
+    <p class="destino" data-destino="si">Se descuentan completos del valor de tu tratamiento.</p>
+    <p class="destino" data-destino="no" hidden>Pagan la revisión de tu piel. Te vas sabiendo qué opciones tienes, sin compromiso.</p>
+  </div>
+</section>
+
+<style is:global>
+  .palanca{position:relative}
+  .palanca input{position:absolute;opacity:0;pointer-events:none}
+  .valoracion{display:grid;grid-template-columns:1fr 1fr;gap:32px 72px;align-items:center;padding-block:104px;background:linear-gradient(120deg,var(--beige2),#f8eee3 55%,var(--rosa-claro))}
+  .valoracion>div:first-child{display:grid;gap:18px;justify-items:start}
+  .palanca{display:flex;align-items:center;gap:14px;min-height:48px;font-weight:600;font-size:19px;cursor:pointer}
+  .palanca span{width:66px;height:38px;border-radius:99px;background:#a5807c;position:relative;transition:background .25s;flex:none}
+  .palanca span::after{content:"";position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:transform .25s}
+  .palanca :checked+span{background:var(--boton)}
+  .palanca :checked+span::after{transform:translateX(28px)}
+  .palanca :focus-visible+span{outline:3px solid var(--tinta);outline-offset:3px}
+  .tiquete{background:#fff;border-radius:var(--r);padding:36px 40px;display:grid;gap:14px;-webkit-mask:radial-gradient(14px at 0 62%,#0000 98%,#000) 0/51% no-repeat,radial-gradient(14px at 100% 62%,#0000 98%,#000) 100%/51% no-repeat;mask:radial-gradient(14px at 0 62%,#0000 98%,#000) 0/51% no-repeat,radial-gradient(14px at 100% 62%,#0000 98%,#000) 100%/51% no-repeat}
+  .monto{font:clamp(64px,8vw,104px)/.95 Belleza,serif}
+  .destino{border-top:2px dashed #42282b55;padding-top:20px;font-size:19px;min-height:5.2em}
+  @media (max-width: 900px) {
+    .valoracion{grid-template-columns:minmax(0,1fr);padding-block:56px}
+    .tiquete{padding:28px}
+  }
+</style>

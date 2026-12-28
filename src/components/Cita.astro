@@ -1,0 +1,53 @@
+---
+// Los días y las horas los escribe src/scripts/pagina.ts, porque dependen de la fecha de hoy.
+import BotonWa from './BotonWa.astro';
+import { TEMAS, ZONAS } from '../data/contenido';
+---
+
+<section class="cita" id="cita">
+  <div class="cab">
+    <h2>Arma tu cita</h2>
+    <p id="estado" class="estado"></p>
+  </div>
+  <form id="form-cita">
+    <fieldset>
+      <legend>¿Qué quieres tratar?</legend>
+      <div class="fichas">
+        {Object.entries(TEMAS).map(([id, t]) => <button type="button" data-tema={id} aria-pressed="false">{t.nombre}</button>)}
+      </div>
+    </fieldset>
+    <fieldset id="c-zonas-caja" hidden>
+      <legend>¿En qué zonas?</legend>
+      <div class="fichas">
+        {ZONAS.map((z) => <button type="button" data-zona={z} aria-pressed="false">{z}</button>)}
+      </div>
+    </fieldset>
+    <fieldset><legend>¿Qué día te queda bien?</legend><div class="fichas dias" id="c-dia"></div></fieldset>
+    <fieldset><legend>¿A qué hora?</legend><div class="fichas" id="c-franja"></div></fieldset>
+  </form>
+  <aside class="mensaje">
+    <h3>Así llega tu mensaje</h3>
+    <p class="burbuja" id="mensaje" aria-live="polite"></p>
+    <BotonWa>Enviar por WhatsApp</BotonWa>
+    <p class="nota">Tú lo envías. Carolay te confirma el día y la hora, porque atiende con cita previa.</p>
+  </aside>
+</section>
+
+<style is:global>
+  .cita{display:grid;grid-template-columns:1.3fr 1fr;gap:40px 64px;align-items:start;padding-block:104px;background:var(--beige)}
+  .cita .cab{grid-column:1/-1}
+  .estado{display:flex;align-items:center;gap:10px;font-weight:600}
+  .estado::before{content:"";width:12px;height:12px;border-radius:50%;background:#a5807c}
+  .estado.abierto::before{background:#1c8a4c}
+  #form-cita{display:grid;gap:30px}
+  .cita legend{font:26px/1.1 Belleza,serif;margin-bottom:14px}
+  .dias button{border-radius:18px;min-width:86px;text-align:center}
+  .dias b{display:block;font:30px/1.1 Belleza,serif}
+  .mensaje{position:sticky;top:92px;display:grid;gap:16px;background:#fff;border-radius:var(--r);padding:28px}
+  .burbuja{background:#e4f7dc;border-radius:18px 18px 4px 18px;padding:16px 18px;white-space:pre-line;min-height:8.6em}
+  @media (max-width: 900px) {
+    .cita{grid-template-columns:minmax(0,1fr);padding-block:56px}
+    .mensaje{position:static;padding:22px}
+    .fichas.dias{display:grid;grid-template-columns:repeat(3,1fr)}.dias button{min-width:0;padding-inline:8px}
+  }
+</style>
