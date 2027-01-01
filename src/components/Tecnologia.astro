@@ -86,9 +86,9 @@ const anchoEquipo = '(max-width: 900px) 90vw, 460px';
   @media (max-width: 900px) {
     .cabina{grid-template-columns:minmax(0,1fr)}
     .tecnologia{padding-block:56px}
-    .pantallas{height:380px}
+    .pantallas{height:clamp(360px,70vw,600px)}
     .espectro button{min-height:108px;font-size:14px}.foco{width:40px;height:40px}
     #luz-texto{font-size:17px;min-height:8.6em}.mando{gap:14px}
-    .equipos{display:flex;gap:14px;margin:48px -20px 0;padding-inline:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.equipos article{flex:0 0 84%;scroll-snap-align:center}.equipos article{padding:0 22px 28px}.equipos img{width:calc(100% + 44px);margin:0 -22px 10px;height:270px}
+    .equipos{display:flex;gap:14px;margin:48px -20px 0;padding-inline:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.equipos article{flex:0 0 min(84%,350px);scroll-snap-align:center}.equipos article{padding:0 22px 28px}.equipos img{width:calc(100% + 44px);margin:0 -22px 10px;height:300px}
   }
 </style>

@@ -1,8 +1,20 @@
+---
+import { NEGOCIO } from '../data/negocio';
+---
+
 <footer>
-  <p>Bioestética Láser. Carolay Gamboa Ocampo, Bucaramanga.</p>
+  <div>
+    <p>© 2026 <strong>{NEGOCIO.nombreCompleto}</strong> · {NEGOCIO.propietaria} · {NEGOCIO.ciudad}, Colombia</p>
+    <p>Todos los derechos reservados</p>
+  </div>
   <p>La información de esta página orienta, pero no reemplaza una valoración.</p>
 </footer>
 
 <style is:global>
-  footer{background:#6d3a3f;color:#e8dcee;padding-block:36px 110px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
+  footer{background:#6d3a3f;color:#f6e9e6;padding-block:36px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 32px;font-size:15px}
+  /* Espacio para la barra fija de WhatsApp */
+  @media (max-width: 900px) {
+    footer{padding-bottom:110px}
+  }
+  footer div{display:grid;gap:4px}
 </style>

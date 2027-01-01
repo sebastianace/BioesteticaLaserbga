@@ -18,7 +18,7 @@ const { nombre, alt, sizes, principal = false, ...resto } = Astro.props;
 const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.webp', { eager: true });
 const src = fotos[`../assets/img/${nombre}.webp`]?.default;
 if (!src) throw new Error(`No existe la foto src/assets/img/${nombre}.webp`);
-const widths = [...[320, 480, 640, 800, 1080].filter((w) => w < src.width), src.width];
+const widths = [...[320, 480, 640, 800, 1080, 1440].filter((w) => w < src.width), src.width];
 ---
 
 <Image

@@ -26,9 +26,13 @@ import { NEGOCIO } from '../data/negocio';
   .texto>p:not(.nota){font-size:19px;max-width:30em}
   .texto .nota{color:var(--tinta)}
   .acciones{display:flex;flex-wrap:wrap;gap:12px}
+  /* Entre tablet y portátil el texto no debe quedar sobre el equipo */
+  @media (min-width: 901px) and (max-width: 1200px) {
+    .texto{width:46%}
+  }
   @media (max-width: 900px) {
     .portada{display:block;padding-block:0 130px;min-height:0;background:linear-gradient(180deg,#f6ecee,var(--rosa-claro) 42%,var(--rosa) 78%,var(--beige))}
-    .portada .foto{position:relative;width:calc(100% + 40px);max-width:none;margin-inline:-20px;height:min(47svh,430px);object-position:50% 14%;-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}
+    .portada .foto{position:relative;width:calc(100% + 40px);max-width:none;margin-inline:-20px;height:clamp(300px,min(47svh,62vw + 188px),560px);object-position:50% 14%;-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}
     .texto{margin-top:-46px;gap:16px}
     .texto>p:not(.nota){font-size:17px}
     .acciones{width:100%}.acciones .btn{width:100%}
